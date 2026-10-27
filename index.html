@@ -1,425 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>vloph</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="vloph — personal links">
+<title>vloph — personal space</title>
 <style>
-:root {
---bg-dark: #07050a;
---card-bg: rgba(20, 15, 35, 0.6);
---accent-purple: #b57cff;
---accent-pink: #ff7ce5;
---text-main: #ffffff;
---text-muted: #a39bb0;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-body {
-background-color: var(--bg-dark);
-background-image: radial-gradient(circle at 15% 50%, rgba(100, 50, 200, 0.15), transparent 40%),
-radial-gradient(circle at 85% 30%, rgba(200, 50, 150, 0.1), transparent 40%);
-min-height: 100vh;
-display: flex;
-justify-content: center;
-align-items: center;
-overflow: hidden;
-color: var(--text-main);
-position: relative;
-}
-body::before {
-content: '';
-position: absolute;
-top: 0; left: 0; right: 0; bottom: 0;
-background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
-radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
-radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
-background-size: 550px 550px, 350px 350px, 250px 250px;
-background-position: 0 0, 40px 60px, 130px 270px;
-opacity: 0.3;
-animation: bgStars 60s linear infinite;
-z-index: 0;
-}
-@keyframes bgStars {
-from { background-position: 0 0, 40px 60px, 130px 270px; }
-to { background-position: 550px 550px, 390px 410px, 380px 520px; }
-}
-.profile-card {
-position: relative;
-width: 100%;
-max-width: 380px;
-height: 680px;
-background: var(--card-bg);
-border-radius: 24px;
-border: 1px solid rgba(255, 255, 255, 0.08);
-backdrop-filter: blur(20px);
--webkit-backdrop-filter: blur(20px);
-box-shadow: 0 0 40px rgba(100, 50, 200, 0.2), inset 0 0 20px rgba(180, 100, 255, 0.05);
-overflow: hidden;
-display: flex;
-flex-direction: column;
-align-items: center;
-text-align: center;
-padding: 60px 24px 24px 24px;
-z-index: 10;
-animation: cardAppear 1s ease-out forwards;
-}
-@keyframes cardAppear {
-from { opacity: 0; transform: translateY(30px) scale(0.95); }
-to { opacity: 1; transform: translateY(0) scale(1); }
-}
-.music-toggle {
-position: absolute;
-top: 20px;
-right: 20px;
-width: 42px;
-height: 42px;
-border-radius: 50%;
-background: rgba(255, 255, 255, 0.05);
-border: 1px solid rgba(255, 255, 255, 0.15);
-display: flex;
-justify-content: center;
-align-items: center;
-cursor: pointer;
-transition: all 0.3s ease;
-color: var(--text-main);
-z-index: 30;
-backdrop-filter: blur(10px);
-}
-.music-toggle:hover {
-background: rgba(180, 100, 255, 0.25);
-border-color: var(--accent-purple);
-transform: scale(1.1);
-box-shadow: 0 0 15px rgba(180, 100, 255, 0.5);
-}
-.music-toggle svg { width: 20px; height: 20px; fill: currentColor; transition: opacity 0.3s ease; }
-.music-toggle .icon-off { display: block; }
-.music-toggle .icon-on { display: none; }
-.music-toggle.playing {
-color: var(--accent-purple);
-border-color: var(--accent-purple);
-box-shadow: 0 0 15px rgba(180, 100, 255, 0.5);
-}
-.music-toggle.playing .icon-off { display: none; }
-.music-toggle.playing .icon-on { display: block; }
-.music-toggle.playing::before {
-content: '';
-position: absolute;
-top: 0; left: 0; right: 0; bottom: 0;
-border-radius: 50%;
-border: 2px solid var(--accent-purple);
-animation: pulse 1.5s ease-out infinite;
-}
-@keyframes pulse {
-0% { transform: scale(1); opacity: 0.8; }
-100% { transform: scale(1.6); opacity: 0; }
-}
-.avatar-container {
-position: relative;
-width: 96px;
-height: 96px;
-margin-bottom: 20px;
-z-index: 20;
-}
-.avatar {
-width: 100%;
-height: 100%;
-border-radius: 50%;
-object-fit: cover;
-border: 3px solid rgba(255, 255, 255, 0.1);
-box-shadow: 0 0 20px rgba(180, 100, 255, 0.5);
-position: relative;
-z-index: 2;
-}
-.avatar-glow {
-position: absolute;
-top: -5px; left: -5px; right: -5px; bottom: -5px;
-border-radius: 50%;
-background: conic-gradient(from 0deg, var(--accent-purple), var(--accent-pink), var(--accent-purple));
-animation: rotate 4s linear infinite;
-z-index: 1;
-filter: blur(8px);
-opacity: 0.7;
-}
-@keyframes rotate { 100% { transform: rotate(360deg); } }
-.nickname {
-font-size: 28px;
-font-weight: 800;
-letter-spacing: 1px;
-margin-bottom: 4px;
-text-shadow: 0 0 10px rgba(255,255,255,0.3);
-z-index: 20;
-}
-.real-name {
-font-size: 14px;
-color: var(--text-muted);
-font-weight: 600;
-margin-bottom: 24px;
-z-index: 20;
-}
-.quote {
-font-size: 14px;
-line-height: 1.6;
-color: #d1c9e0;
-font-style: italic;
-background: rgba(0, 0, 0, 0.25);
-padding: 16px;
-border-radius: 16px;
-border: 1px solid rgba(180, 100, 255, 0.2);
-box-shadow: 0 0 15px rgba(180, 100, 255, 0.1) inset;
-margin-bottom: 30px;
-z-index: 20;
-position: relative;
-animation: fadeIn 2s ease-out;
-}
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.social-links {
-display: flex;
-flex-wrap: wrap;
-justify-content: center;
-gap: 12px;
-max-width: 260px;
-margin-bottom: auto;
-z-index: 20;
-position: relative;
-}
-.social-link {
-width: 40px;
-height: 40px;
-border-radius: 50%;
-background: rgba(255, 255, 255, 0.05);
-border: 1px solid rgba(255, 255, 255, 0.1);
-display: flex;
-justify-content: center;
-align-items: center;
-transition: all 0.3s ease;
-color: var(--text-main);
-text-decoration: none;
-}
-.social-link:hover {
-background: rgba(180, 100, 255, 0.3);
-border-color: var(--accent-purple);
-transform: translateY(-3px) scale(1.1);
-box-shadow: 0 5px 15px rgba(180, 100, 255, 0.5);
-color: #fff;
-}
-.social-link svg { width: 18px; height: 18px; fill: currentColor; }
-.tide-container {
-position: absolute;
-bottom: 0;
-left: 0;
-width: 100%;
-height: 100%;
-pointer-events: none;
-z-index: 5;
-overflow: hidden;
-animation: tideMove 6s ease-in-out infinite alternate;
-}
-@keyframes tideMove {
-0% { transform: translateY(50px); }
-100% { transform: translateY(0px); }
-}
-.wave-glow {
-position: absolute;
-bottom: -50px;
-left: 0;
-width: 100%;
-height: 150px;
-background: radial-gradient(ellipse at bottom, rgba(180, 100, 255, 0.8) 0%, transparent 70%);
-filter: blur(20px);
-z-index: 6;
-}
-.wave-svg {
-position: absolute;
-bottom: -10px;
-left: 0;
-width: 100%;
-height: 150px;
-z-index: 7;
-}
-.wave-svg svg { width: 100%; height: 100%; }
-.particle {
-position: absolute;
-bottom: 20px;
-background: #fff;
-border-radius: 50%;
-box-shadow: 0 0 10px #fff, 0 0 20px var(--accent-pink), 0 0 30px var(--accent-purple);
-filter: blur(1px);
-opacity: 0;
-z-index: 8;
-animation: floatUp linear infinite;
-}
-@keyframes floatUp {
-0% { transform: translateY(0) scale(0.5); opacity: 0; }
-20% { opacity: 1; transform: translateY(-40px) scale(1.2); }
-80% { opacity: 0.8; }
-100% { transform: translateY(-250px) scale(0.8); opacity: 0; }
-}
-@media (max-height: 750px) {
-.profile-card { height: 90vh; padding: 40px 16px 16px 16px; }
-.quote { font-size: 12px; padding: 12px; margin-bottom: 20px; }
-.social-links { gap: 8px; max-width: 220px; }
-.social-link { width: 36px; height: 36px; }
-.social-link svg { width: 16px; height: 16px; }
-.music-toggle { width: 36px; height: 36px; top: 16px; right: 16px; }
-}
+:root{color-scheme:dark;--bg:#080808;--panel:#0d0d0d;--line:#292929;--muted:#8a8a8a;--white:#f4f4f4;--dot:#d8d8d8;--accent:#d7ff3f}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center;overflow-x:hidden}
+button,a{-webkit-tap-highlight-color:transparent}
+#network{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.5;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.topbar{position:fixed;z-index:3;top:18px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.pill{border:1px solid #282828;background:#0b0b0bd9;border-radius:99px;min-height:40px;padding:0 14px;display:flex;align-items:center;gap:9px;color:#bdbdbd;font-size:11px;letter-spacing:.08em;backdrop-filter:blur(12px)}
+.status{width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px #d7ff3f70}
+.top-left{display:flex;gap:8px;pointer-events:auto}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border:1px solid #292929;border-radius:50%;background:#0b0b0bd9;color:#eee;cursor:pointer;transition:background .2s,border .2s,transform .2s}
+.icon-btn:hover{background:#191919;border-color:#555;transform:translateY(-1px)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{position:relative;z-index:2;width:min(100% - 32px,440px);padding:72px 0 34px;display:flex;justify-content:center}
+.card{width:100%;position:relative;overflow:hidden;border:1px solid #242424;border-radius:24px;background:linear-gradient(145deg,#0b0b0bf5,#070707f5);padding:32px 28px 24px;text-align:center;box-shadow:0 24px 90px #0008;animation:enter .8s cubic-bezier(.2,.8,.2,1) both}
+.card:before{content:"";position:absolute;top:0;left:22%;right:22%;height:1px;background:linear-gradient(90deg,transparent,#555,transparent);opacity:.65}
+.micro{font-size:10px;color:#6f6f6f;text-transform:uppercase;letter-spacing:.22em}
+.avatar-wrap{width:94px;height:94px;margin:0 auto 18px;position:relative}
+.avatar-wrap:before{content:"";position:absolute;inset:-5px;border:1px solid #393939;border-radius:50%;transition:transform .5s,border-color .5s}
+.avatar-wrap:after{content:"";position:absolute;inset:-10px;border:1px dashed #292929;border-radius:50%;animation:spin 28s linear infinite}
+.avatar{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:1px solid #303030;position:relative;z-index:1;filter:saturate(.75)}
+.card:hover .avatar-wrap:before{transform:scale(1.05);border-color:#686868}
+.handle{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#777;margin-bottom:7px}
+h1{font-size:clamp(32px,7vw,42px);line-height:1;margin:0;font-weight:720;letter-spacing:-.055em}
+.name{font-size:12px;letter-spacing:.12em;color:#777;margin-top:12px}
+.rule{height:1px;background:var(--line);margin:25px 0 22px}
+.quote{margin:0 auto;max-width:310px;color:#b7b7b7;font-size:13px;line-height:1.8;font-weight:400}
+.quote-mark{color:var(--accent);font-size:22px;vertical-align:-3px;margin-right:4px}
+.links-label{display:flex;align-items:center;gap:12px;margin:26px 0 12px;color:#666;font-size:9px;text-transform:uppercase;letter-spacing:.2em}
+.links-label:before,.links-label:after{content:"";height:1px;background:#292929;flex:1}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.link{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;height:44px;border:1px solid #272727;background:#111;border-radius:13px;color:#c5c5c5;text-decoration:none;transition:transform .2s,border-color .2s,background .2s,color .2s}
+.link:hover{transform:translateY(-2px);border-color:#555;background:#181818;color:#fff}
+.link svg{width:17px;height:17px;fill:currentColor;flex:none}
+.link span{font-size:11px;display:none}
+.bottom{display:flex;align-items:center;justify-content:space-between;margin-top:25px;color:#555;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.bottom .led{display:inline-block;width:5px;height:5px;background:var(--accent);border-radius:50%;margin-right:7px}
+.sound-label{display:flex;align-items:center;gap:8px;color:#8a8a8a;font-size:10px;letter-spacing:.1em}
+.equalizer{height:13px;display:flex;align-items:center;gap:2px}
+.equalizer i{display:block;width:2px;height:4px;background:var(--accent);border-radius:2px}
+.playing .equalizer i{animation:eq .7s ease-in-out infinite alternate}
+.playing .equalizer i:nth-child(2){animation-delay:.2s}.playing .equalizer i:nth-child(3){animation-delay:.4s}.playing .equalizer i:nth-child(4){animation-delay:.1s}
+@keyframes eq{to{height:12px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+body.light{--bg:#e9e9e7;--panel:#f5f5f2;--line:#d4d4d0;--white:#141414;--muted:#666}
+body.light .card{background:#f5f5f2f2;border-color:#d0d0cc;box-shadow:0 24px 70px #0001}
+body.light .pill,body.light .icon-btn{background:#f5f5f2e8;border-color:#d1d1cd;color:#222}
+body.light .link{background:#eaeae6;border-color:#d0d0cc;color:#252525}
+body.light .quote{color:#444}body.light .avatar{filter:none}
+@media(min-width:600px){.links{grid-template-columns:repeat(4,minmax(0,1fr))}.link span{display:inline}.card{padding:38px 34px 26px}}
+@media(max-width:390px){.card{padding:28px 19px 20px}.links{gap:7px}.link{height:42px;border-radius:11px}.pill{font-size:10px;padding:0 10px}.topbar{left:12px;right:12px;top:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<audio id="bgMusic" loop preload="auto">
-<source src="music.mp3" type="audio/mpeg">
-</audio>
-
-<div class="profile-card">
-
-<div class="music-toggle playing" id="musicToggle" title="Выключить музыку">
-<svg class="icon-off" viewBox="0 0 24 24">
-<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-</svg>
-<svg class="icon-on" viewBox="0 0 24 24">
-<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6zm6.5 4.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5zm0 4c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5z"/>
-</svg>
-</div>
-
-<div class="avatar-container">
-<div class="avatar-glow"></div>
-<img src="avatar.png" alt="Avatar" class="avatar">
-</div>
-
-<div class="nickname">vloph</div>
-<div class="real-name">Vladislav</div>
-
-<div class="quote">
-☮️ Я хотел мечтать о яблонях на Марсе, но только моя Родина, лежит в металлокассе
-</div>
-
-<div class="social-links">
-
-<a href="https://t.me/HRZ_SPm" class="social-link" title="Telegram Канал" target="_blank">
-<svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.379 1.741.379 1.741l-.014.052c-.014.051-.084.123-.145.123l-3.718 1.503-1.472 4.62c-.105.324-.433.46-.69.266l-1.61-1.169-1.735 1.25c-.246.178-.636.076-.733-.175l-1.793-4.878-4.56-1.532c-.226-.076-.243-.388-.029-.488L16.907 7.224z"/></svg>
-</a>
-
-<a href="https://t.me/vl0ph" class="social-link" title="Telegram Профиль" target="_blank">
-<svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.379 1.741.379 1.741l-.014.052c-.014.051-.084.123-.145.123l-3.718 1.503-1.472 4.62c-.105.324-.433.46-.69.266l-1.61-1.169-1.735 1.25c-.246.178-.636.076-.733-.175l-1.793-4.878-4.56-1.532c-.226-.076-.243-.388-.029-.488L16.907 7.224z"/></svg>
-</a>
-
-<a href="https://www.tiktok.com/@harizantemafan" class="social-link" title="TikTok" target="_blank">
-<svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-</a>
-
-<a href="https://github.com/vl0ph" class="social-link" title="GitHub" target="_blank">
-<svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-</a>
-
-<a href="https://www.youtube.com/@offvloph" class="social-link" title="YouTube" target="_blank">
-<svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-</a>
-
-<a href="https://discord.com/user/760560799906267216" class="social-link" title="Discord" target="_blank">
-<svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-</a>
-
-<a href="https://open.spotify.com/user/31pvtsdnx3cszjaqn3a3yk3skjcu" class="social-link" title="Spotify" target="_blank">
-<svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.548 17.303c-.227.373-.728.483-1.08.257-2.954-1.804-6.675-2.215-11.056-1.22-.417.094-.837-.165-.933-.582-.096-.417.165-.837.582-.933 4.795-1.096 8.912-.633 12.23 1.398.352.225.462.726.257 1.08zm1.48-3.29c-.286.465-.891.603-1.343.317-3.388-2.08-8.54-2.685-12.537-1.467-.506.153-1.04-.13-1.194-.633-.152-.502.13-1.04.634-1.192 4.567-1.387 10.246-.714 14.135 1.68.45.283.59.89.305 1.345zm.128-3.42C15.13 8.17 8.552 7.96 4.94 9.057c-.613.186-1.26-.16-1.447-.773-.187-.614.16-1.262.773-1.448 4.174-1.267 11.43-1.027 15.847 1.597.55.326.737 1.04.41 1.59-.325.55-1.04.735-1.59.41z"/></svg>
-</a>
-
-<a href="https://open.spotify.com/playlist/6R16sKNsYljPmBJWSiqkZA" class="social-link" title="Мой плейлист" target="_blank">
-<svg viewBox="0 0 24 24"><path d="M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z"/></svg>
-</a>
-
-</div>
-
-<div class="tide-container">
-<div class="wave-glow"></div>
-<div class="wave-svg">
-<svg viewBox="0 0 1440 320" preserveAspectRatio="none">
-<defs>
-<linearGradient id="waveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-<stop offset="0%" stop-color="rgba(255, 255, 255, 1)" />
-<stop offset="30%" stop-color="rgba(220, 180, 255, 0.8)" />
-<stop offset="100%" stop-color="rgba(20, 15, 35, 0)" />
-</linearGradient>
-</defs>
-<path fill="url(#waveGrad)" d="M0,160L48,170.7C96,181,192,203,288,208C384,213,480,203,576,181.3C672,160,768,128,864,128C960,128,1056,160,1152,170.7C1248,181,1344,171,1392,165.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-</svg>
-</div>
-<div id="particles-container" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;"></div>
-</div>
-</div>
-
+<canvas id="network" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="top-left">
+    <button class="icon-btn" id="musicToggle" aria-label="Включить музыку" title="Музыка">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    </button>
+    <button class="icon-btn" id="themeToggle" aria-label="Сменить тему" title="Сменить тему">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    </button>
+  </div>
+  <div class="pill"><span class="status"></span><span>PERSONAL SPACE</span><span style="color:#eee">/ 001</span></div>
+</header>
+<main>
+  <section class="card" aria-label="Профиль vloph">
+    <div class="micro" style="margin-bottom:25px">Independent digital identity</div>
+    <div class="avatar-wrap"><img class="avatar" src="https://raw.githubusercontent.com/vl0ph/cutaway/main/avatar.png" alt="Аватар vloph"></div>
+    <div class="handle">vloph</div>
+    <h1>vloph<span style="color:var(--accent)">.</span></h1>
+    <div class="name">Vladislav</div>
+    <div class="rule"></div>
+    <p class="quote"><span class="quote-mark">“</span>Я хотел мечтать о яблонях на Марсе, но только моя Родина, лежит в металлокассе</p>
+    <div class="links-label">Find me elsewhere</div>
+    <nav class="links" aria-label="Социальные сети">
+      <a class="link" href="https://t.me/home_vloph" target="_blank" rel="noopener noreferrer" title="Telegram Канал" aria-label="Telegram Канал"><svg viewBox="0 0 24 24"><path d="M21.8 4.2 18.7 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8.1c.4-.4-.1-.6-.6-.2L6.5 13.8l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 3.5c.9-.3 1.7.2 1.5.7Z"/></svg><span>Channel</span></a>
+      <a class="link" href="https://t.me/vl0ph" target="_blank" rel="noopener noreferrer" title="Telegram Профиль" aria-label="Telegram Профиль"><svg viewBox="0 0 24 24"><path d="M21.8 4.2 18.7 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8.1c.4-.4-.1-.6-.6-.2L6.5 13.8l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 3.5c.9-.3 1.7.2 1.5.7Z"/></svg><span>Telegram</span></a>
+      <a class="link" href="https://www.tiktok.com/@harizantemafan" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 6.2a6.5 6.5 0 0 1-4-4.8V1h-4.2v14.7a3 3 0 1 1-3-3c.4 0 .8.1 1.2.2V8.6a7.2 7.2 0 1 0 6 7.1V8.2a10.4 10.4 0 0 0 5.1 1.3V5.4c-.4 0-.8-.1-1.1-.2Z"/></svg><span>TikTok</span></a>
+      <a class="link" href="https://github.com/vl0ph" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2V22c0 .3.2.7.8.6A11.2 11.2 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+      <a class="link" href="https://www.youtube.com/@offvloph" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg><span>YouTube</span></a>
+      <a class="link" href="https://discord.com/user/760560799906267216" target="_blank" rel="noopener noreferrer" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M19.7 5a19 19 0 0 0-4.7-1.5l-.6 1.2a17 17 0 0 0-4.8 0L9 3.5A19 19 0 0 0 4.3 5C1.3 9.5.5 13.9.9 18.3a19 19 0 0 0 5.8 2.9l1.3-2.1-2-1 .5-.4c3.8 1.8 8 1.8 11.8 0l.5.4-2 1 1.3 2.1a19 19 0 0 0 5.8-2.9c.5-5.1-.8-9.5-4-13.3ZM8.8 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm6.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg><span>Discord</span></a>
+      <a class="link" href="https://open.spotify.com/user/31pvtsdnx3cszjaqn3a3yk3skjcu" target="_blank" rel="noopener noreferrer" title="Spotify" aria-label="Spotify"><svg viewBox="0 0 24 24"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm5 15.8a.8.8 0 0 1-1.1.3c-2.9-1.8-6.5-2.2-10.8-1.2a.8.8 0 1 1-.4-1.6c4.7-1.1 8.8-.6 12.1 1.4.4.2.5.7.2 1.1Zm1.4-3.2a.9.9 0 0 1-1.2.3c-3.4-2.1-8.4-2.7-12.4-1.5a.9.9 0 0 1-.5-1.7c4.5-1.4 10.1-.7 14 1.7.4.2.5.8.1 1.2Zm.1-3.3c-4-2.4-10.7-2.7-14.5-1.5a1 1 0 0 1-.6-1.8c4.4-1.3 11.7-1.1 16.3 1.7a1 1 0 0 1-1.2 1.6Z"/></svg><span>Spotify</span></a>
+      <a class="link" href="https://open.spotify.com/playlist/6R16sKNsYljPmBJWSiqkZA" target="_blank" rel="noopener noreferrer" title="Мой плейлист" aria-label="Мой плейлист"><svg viewBox="0 0 24 24"><path d="M4 6h15v2H4zm0 5h15v2H4zm0 5h10v2H4zm11-1 6 4-6 4z"/></svg><span>Playlist</span></a>
+    </nav>
+    <div class="bottom"><span><span class="led"></span>System online</span><span class="sound-label" id="soundLabel"><span class="equalizer"><i></i><i></i><i></i><i></i></span><span>Sound off</span></span></div>
+  </section>
+</main>
+<audio id="bgMusic" loop preload="auto" autoplay src="https://raw.githubusercontent.com/vl0ph/cutaway/main/music.mp3"></audio>
 <script>
-const particlesContainer = document.getElementById('particles-container');
-const particleCount = 25;
-
-for (let i = 0; i < particleCount; i++) {
-const particle = document.createElement('div');
-particle.classList.add('particle');
-const leftPos = Math.random() * 80 + 10;
-particle.style.left = `${leftPos}%`;
-const size = Math.random() * 12 + 4;
-particle.style.width = `${size}px`;
-particle.style.height = `${size}px`;
-const duration = Math.random() * 4 + 4;
-particle.style.animationDuration = `${duration}s`;
-const delay = Math.random() * 8;
-particle.style.animationDelay = `${delay}s`;
-particlesContainer.appendChild(particle);
-}
-
-const music = document.getElementById('bgMusic');
-const musicToggle = document.getElementById('musicToggle');
-
-music.volume = 0.01;
-
-let userWantsMusic = true;
-
-function setButtonPlaying() {
-musicToggle.classList.add('playing');
-musicToggle.title = "Выключить музыку";
-}
-
-function setButtonPaused() {
-musicToggle.classList.remove('playing');
-musicToggle.title = "Включить музыку";
-}
-
-function tryStartMusic() {
-if (!userWantsMusic) return;
-const promise = music.play();
-if (promise !== undefined) {
-promise.then(() => {
-setButtonPlaying();
-}).catch(() => {
-setButtonPaused();
-});
-}
-}
-
-musicToggle.addEventListener('click', () => {
-if (music.paused) {
-userWantsMusic = true;
-music.play().then(() => setButtonPlaying()).catch(() => setButtonPaused());
-} else {
-userWantsMusic = false;
-music.pause();
-setButtonPaused();
-}
-});
-
-window.addEventListener('load', () => {
-tryStartMusic();
-});
-
-['click', 'touchstart', 'keydown', 'scroll', 'mousemove'].forEach(evt => {
-document.addEventListener(evt, () => {
-if (userWantsMusic && music.paused) {
-tryStartMusic();
-}
-}, { passive: true });
-});
+(() => {
+ const canvas=document.getElementById('network'),ctx=canvas.getContext('2d');
+ let w=0,h=0,pts=[];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);pts=Array.from({length:Math.min(105,Math.floor(innerWidth/13))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,r:Math.random()*1.2+.35}));}
+ function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);const max=innerWidth<600?85:125;for(let i=0;i<pts.length;i++){let p=pts[i];if(!reduced){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>innerWidth)p.vx*=-1;if(p.y<0||p.y>innerHeight)p.vy*=-1}for(let j=i+1;j<pts.length;j++){let q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<max){ctx.strokeStyle=`rgba(170,170,170,${(1-d/max)*.12})`;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}ctx.fillStyle='rgba(235,235,235,.65)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}if(!reduced)requestAnimationFrame(draw)}
+ addEventListener('resize',resize);resize();draw();
+ const music=document.getElementById('bgMusic'),toggle=document.getElementById('musicToggle'),label=document.getElementById('soundLabel');
+ function state(on){toggle.classList.toggle('playing',on);toggle.setAttribute('aria-label',on?'Выключить музыку':'Включить музыку');toggle.title=on?'Выключить музыку':'Включить музыку';label.lastElementChild.textContent=on?'Sound on':'Sound off'}
+ toggle.addEventListener('click',async()=>{if(music.paused){try{await music.play();state(true)}catch(e){state(false);label.lastElementChild.textContent='Нажми ещё раз'}}else{music.pause();state(false)}});
+ document.getElementById('themeToggle').addEventListener('click',()=>document.body.classList.toggle('light'));
+ music.volume=.12;
+ // Try to start playback immediately. Some browsers block audible autoplay until the first user interaction.
+ music.play().then(()=>state(true)).catch(()=>{state(false);});
+})();
 </script>
 </body>
 </html>
