@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,15 @@ button,a{-webkit-tap-highlight-color:transparent}
 .icon-btn:hover{background:#191919;border-color:#555;transform:translateY(-1px)}
 .icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 main{position:relative;z-index:2;width:min(100% - 32px,440px);padding:72px 0 34px;display:flex;justify-content:center}
-.card{width:100%;position:relative;overflow:hidden;border:1px solid #242424;border-radius:24px;background:linear-gradient(145deg,#0b0b0bf5,#070707f5);padding:32px 28px 24px;text-align:center;box-shadow:0 24px 90px #0008;animation:enter .8s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .25s ease-out}
+.card{width:100%;position:relative;overflow:hidden;border:1px solid #242424;border-radius:24px;background:linear-gradient(145deg,#0b0b0b,#070707);padding:32px 28px 24px;text-align:center;box-shadow:0 24px 90px #0008;animation:enter .8s cubic-bezier(.2,.8,.2,1) backwards}
+.tilt{width:100%;transition:transform .25s ease-out}
+.flipper{position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.2,.2,1)}
+.flipper.flipped{transform:rotateY(180deg)}
+.flipper>.card{transition:visibility 0s .35s}
+.flipper>.back,.flipper.flipped>#front{visibility:hidden}
+.flipper.flipped>.back{visibility:visible}
+.flipper>.card{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.flipper>.back{position:absolute;inset:0;animation:none;transform:rotateY(180deg);display:grid;place-items:center;font-size:15px;font-weight:600}
 .card:before{content:"";position:absolute;top:0;left:22%;right:22%;height:1px;background:linear-gradient(90deg,transparent,#555,transparent);opacity:.65}
 .micro{font-size:10px;color:#6f6f6f;text-transform:uppercase;letter-spacing:.22em}
 .avatar-wrap{width:94px;height:94px;margin:0 auto 18px;position:relative}
@@ -63,7 +71,7 @@ h1{font-size:clamp(32px,7vw,42px);line-height:1;margin:0;font-weight:720;letter-
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 body.light{--accent:#2458b8;--bg:#e9e9e7;--panel:#f5f5f2;--line:#d4d4d0;--white:#141414;--muted:#666}
-body.light .card{background:#f5f5f2f2;border-color:#d0d0cc;box-shadow:0 24px 70px #0001}
+body.light .card{background:#f5f5f2;border-color:#d0d0cc;box-shadow:0 24px 70px #0001}
 body.light .pill,body.light .icon-btn{background:#f5f5f2e8;border-color:#d1d1cd;color:#222}
 body.light .link{background:#eaeae6;border-color:#d0d0cc;color:#252525}
 body.light .quote{color:#444}body.light .avatar{filter:none}
@@ -96,28 +104,30 @@ body.light .quote{color:#444}body.light .avatar{filter:none}
 #volume{flex:1}
 .row output{width:32px;text-align:right}
 /* экран входа */
-.overlay{position:fixed;inset:0;z-index:100;width:100%;height:100%;border:0;background:#000;color:#fff;font:14px Inter,system-ui,sans-serif;letter-spacing:2px;cursor:pointer;transition:opacity .6s,visibility .6s}
+.overlay{position:fixed;inset:0;z-index:100;width:100%;height:100%;border:0;background:var(--bg);color:var(--white);font:900 18px Montserrat,Inter,system-ui,sans-serif;letter-spacing:-.02em;cursor:pointer;transition:opacity .6s,visibility .6s}
 .overlay span{animation:blink 2s ease-in-out infinite}
+.overlay em{font-style:normal;color:var(--accent)}
 .overlay.hidden{opacity:0;visibility:hidden}
 @keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<button class="overlay" id="overlay" type="button"><span>click to enter</span></button>
+<button class="overlay" id="overlay" type="button"><span>click to enter<em>.</em></span></button>
 <canvas id="network" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
 <header class="topbar">
   <div class="top-left">
-    <button class="icon-btn" id="themeToggle" aria-label="Сменить тему" title="Сменить тему">
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
     </button>
   </div>
   <div class="pill"><span class="status"></span><span>PERSONAL SPACE</span><span style="color:#eee">/ 001</span></div>
 </header>
 <main>
-  <section class="card" aria-label="Профиль vloph">
+  <div class="tilt"><div class="flipper" id="flipper">
+  <section class="card" id="front" aria-label="vloph profile">
     <div class="micro" style="margin-bottom:25px">Independent digital identity</div>
-    <div class="avatar-wrap"><img class="avatar" src="https://raw.githubusercontent.com/vl0ph/cutaway/main/avatar.png" alt="Аватар vloph"></div>
+    <div class="avatar-wrap"><img class="avatar" src="https://raw.githubusercontent.com/vl0ph/cutaway/main/avatar.png" alt="vloph avatar"></div>
     <div class="handle">vloph</div>
     <h1 class="nick" id="nick" aria-label="vloph">
       <span class="letter">v</span><span class="letter">l</span><span class="letter">o</span><span class="letter">p</span><span class="letter">h</span><span class="dot">.</span>
@@ -126,27 +136,29 @@ body.light .quote{color:#444}body.light .avatar{filter:none}
     <div class="name">Vladislav</div>
     <div class="rule"></div>
     <p class="quote"><span class="quote-mark">“</span>Quod scripsi, scripsi</p>
-    <div class="discord" id="discord" data-s="idle"><i></i><div><b id="dsState">Неактивен</b><span id="dsText">Discord</span></div></div>
+    <div class="discord" id="discord" data-s="idle"><i></i><div><b id="dsState">Idle</b><span id="dsText">Discord</span></div></div>
     <div class="links-label">Find me elsewhere</div>
-    <nav class="links" aria-label="Социальные сети">
-      <a class="link" href="https://t.me/home_vloph" target="_blank" rel="noopener noreferrer" title="Telegram Канал" aria-label="Telegram Канал"><svg viewBox="0 0 24 24"><path d="M21.8 4.2 18.7 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8.1c.4-.4-.1-.6-.6-.2L6.5 13.8l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 3.5c.9-.3 1.7.2 1.5.7Z"/></svg><span>Channel</span></a>
-      <a class="link" href="https://t.me/vl0ph" data-copy="@vl0ph" target="_blank" rel="noopener noreferrer" title="Telegram Профиль" aria-label="Telegram Профиль"><svg viewBox="0 0 24 24"><path d="M21.8 4.2 18.7 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8.1c.4-.4-.1-.6-.6-.2L6.5 13.8l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 3.5c.9-.3 1.7.2 1.5.7Z"/></svg><span>Telegram</span></a>
+    <nav class="links" aria-label="Social links">
+      <a class="link" href="https://t.me/home_vloph" target="_blank" rel="noopener noreferrer" title="Telegram channel" aria-label="Telegram channel"><svg viewBox="0 0 24 24"><path d="M21.8 4.2 18.7 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8.1c.4-.4-.1-.6-.6-.2L6.5 13.8l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 3.5c.9-.3 1.7.2 1.5.7Z"/></svg><span>Channel</span></a>
+      <a class="link" href="https://t.me/vl0ph" data-copy="@vl0ph" target="_blank" rel="noopener noreferrer" title="Telegram profile" aria-label="Telegram profile"><svg viewBox="0 0 24 24"><path d="M21.8 4.2 18.7 20c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8.1c.4-.4-.1-.6-.6-.2L6.5 13.8l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 3.5c.9-.3 1.7.2 1.5.7Z"/></svg><span>Telegram</span></a>
       <a class="link" href="https://www.tiktok.com/@harizantemafan" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 6.2a6.5 6.5 0 0 1-4-4.8V1h-4.2v14.7a3 3 0 1 1-3-3c.4 0 .8.1 1.2.2V8.6a7.2 7.2 0 1 0 6 7.1V8.2a10.4 10.4 0 0 0 5.1 1.3V5.4c-.4 0-.8-.1-1.1-.2Z"/></svg><span>TikTok</span></a>
       <a class="link" href="https://github.com/vl0ph" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2V22c0 .3.2.7.8.6A11.2 11.2 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
       <a class="link" href="https://www.youtube.com/@offvloph" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg><span>YouTube</span></a>
       <a class="link" href="https://discord.com/users/1288215501020860426" data-copy="vl0ph" target="_blank" rel="noopener noreferrer" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M19.7 5a19 19 0 0 0-4.7-1.5l-.6 1.2a17 17 0 0 0-4.8 0L9 3.5A19 19 0 0 0 4.3 5C1.3 9.5.5 13.9.9 18.3a19 19 0 0 0 5.8 2.9l1.3-2.1-2-1 .5-.4c3.8 1.8 8 1.8 11.8 0l.5.4-2 1 1.3 2.1a19 19 0 0 0 5.8-2.9c.5-5.1-.8-9.5-4-13.3ZM8.8 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm6.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg><span>Discord</span></a>
       <a class="link" href="https://open.spotify.com/user/31pvtsdnx3cszjaqn3a3yk3skjcu" target="_blank" rel="noopener noreferrer" title="Spotify" aria-label="Spotify"><svg viewBox="0 0 24 24"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm5 15.8a.8.8 0 0 1-1.1.3c-2.9-1.8-6.5-2.2-10.8-1.2a.8.8 0 1 1-.4-1.6c4.7-1.1 8.8-.6 12.1 1.4.4.2.5.7.2 1.1Zm1.4-3.2a.9.9 0 0 1-1.2.3c-3.4-2.1-8.4-2.7-12.4-1.5a.9.9 0 0 1-.5-1.7c4.5-1.4 10.1-.7 14 1.7.4.2.5.8.1 1.2Zm.1-3.3c-4-2.4-10.7-2.7-14.5-1.5a1 1 0 0 1-.6-1.8c4.4-1.3 11.7-1.1 16.3 1.7a1 1 0 0 1-1.2 1.6Z"/></svg><span>Spotify</span></a>
-      <a class="link" href="https://open.spotify.com/playlist/6R16sKNsYljPmBJWSiqkZA" target="_blank" rel="noopener noreferrer" title="Мой плейлист" aria-label="Мой плейлист"><svg viewBox="0 0 24 24"><path d="M4 6h15v2H4zm0 5h15v2H4zm0 5h10v2H4zm11-1 6 4-6 4z"/></svg><span>Playlist</span></a>
+      <a class="link" href="https://open.spotify.com/playlist/6R16sKNsYljPmBJWSiqkZA" target="_blank" rel="noopener noreferrer" title="My playlist" aria-label="My playlist"><svg viewBox="0 0 24 24"><path d="M4 6h15v2H4zm0 5h15v2H4zm0 5h10v2H4zm11-1 6 4-6 4z"/></svg><span>Playlist</span></a>
     </nav>
     <div class="player">
-      <button class="play" id="play" type="button" aria-label="Играть или пауза"><svg class="go" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><svg class="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+      <button class="play" id="play" type="button" aria-label="Play or pause"><svg class="go" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><svg class="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
       <div class="track">
-        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка">
-        <div class="row"><span id="time">0:00</span><input id="volume" type="range" min="0" max="100" value="12" aria-label="Громкость"><output id="volumeValue">12%</output></div>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+        <div class="row"><span id="time">0:00</span><input id="volume" type="range" min="0" max="100" value="12" aria-label="Volume"><output id="volumeValue">12%</output></div>
       </div>
     </div>
     <div class="bottom"><span><span class="led"></span>System online</span><span class="sound-label" id="soundLabel"><span class="equalizer"><i></i><i></i><i></i><i></i></span><span>Sound off</span></span></div>
   </section>
+  <div class="card back" id="back" inert><span>Soon...</span></div>
+  </div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <audio id="bgMusic" crossorigin="anonymous" loop preload="auto" src="https://raw.githubusercontent.com/vl0ph/cutaway/main/music.mp3"></audio>
@@ -205,7 +217,7 @@ body.light .quote{color:#444}body.light .avatar{filter:none}
  overlay.addEventListener('click',()=>{connect();music.play().catch(()=>{});overlay.classList.add('hidden');page.forEach(el=>el.inert=false)});
 
  // статус discord через Lanyard
- const names={online:'В сети',idle:'Неактивен',dnd:'Не беспокоить',offline:'Не в сети'};
+ const names={online:'Online',idle:'Idle',dnd:'Do Not Disturb',offline:'Offline'};
  function showStatus(s,text){$('discord').dataset.s=s;$('dsState').textContent=names[s]||names.offline;$('dsText').textContent=text}
  async function presence(){
   const stop=new AbortController(),wait=setTimeout(()=>stop.abort(),6000);
@@ -213,7 +225,7 @@ body.light .quote{color:#444}body.light .avatar{filter:none}
    const {success,data:d}=await (await fetch('https://api.lanyard.rest/v1/users/1288215501020860426',{signal:stop.signal})).json();
    if(!success)throw new Error('no data');
    const game=d.activities.find(a=>a.type===0),custom=d.activities.find(a=>a.type===4);
-   showStatus(d.discord_status,game?'Играет в '+game.name:d.listening_to_spotify&&d.spotify?'Слушает '+d.spotify.artist+' — '+d.spotify.song:custom&&custom.state||'Discord');
+   showStatus(d.discord_status,game?'Playing '+game.name:d.listening_to_spotify&&d.spotify?'Listening to '+d.spotify.artist+' — '+d.spotify.song:custom&&custom.state||'Discord');
   }catch(e){showStatus('idle','Discord')} // заглушка, если статус не загрузился
   finally{clearTimeout(wait)}
  }
@@ -223,17 +235,31 @@ body.light .quote{color:#444}body.light .avatar{filter:none}
  let hide;
  function copyOld(text){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}
  document.querySelectorAll('[data-copy]').forEach(a=>{
-  a.title+=' (ПКМ — скопировать username)';
+  a.title+=' (right-click to copy username)';
   a.addEventListener('contextmenu',async e=>{
    e.preventDefault();const text=a.dataset.copy;let ok=true;
    try{await navigator.clipboard.writeText(text)}catch(err){ok=copyOld(text)}
-   $('toast').textContent=ok?'Скопировано: '+text:'Не получилось скопировать';$('toast').classList.add('show');
+   $('toast').textContent=ok?'Copied: '+text:'Couldn’t copy';$('toast').classList.add('show');
    clearTimeout(hide);hide=setTimeout(()=>$('toast').classList.remove('show'),1800);
   });
  });
 
+ // пролистывание вниз переворачивает карточку
+ let lastFlip=0,lastScroll=0,startY=null,startedBottom=false;
+ const atBottom=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+ function flip(on){
+  const f=$('flipper');
+  if(!overlay.classList.contains('hidden')||f.classList.contains('flipped')===on||Date.now()-lastFlip<800)return;
+  lastFlip=Date.now();f.classList.toggle('flipped',on);$('front').inert=on;$('back').inert=!on;
+ }
+ addEventListener('scroll',()=>lastScroll=Date.now(),{passive:true});
+ addEventListener('wheel',e=>{if(e.ctrlKey)return;if(e.deltaY<-10)flip(false);else if(e.deltaY>10&&atBottom()&&Date.now()-lastScroll>250)flip(true)},{passive:true});
+ addEventListener('touchstart',e=>{startY=e.touches.length===1&&!e.target.closest('input')?e.touches[0].clientY:null;startedBottom=atBottom()},{passive:true});
+ addEventListener('touchend',e=>{if(startY===null)return;const d=startY-e.changedTouches[0].clientY;if(d>60&&startedBottom)flip(true);else if(d<-60)flip(false)},{passive:true});
+ addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='PageDown'||e.key==='ArrowDown'&&atBottom())flip(true);if(e.key==='PageUp'||e.key==='ArrowUp')flip(false)});
+
  // наклон карточки за мышкой
- const card=document.querySelector('.card');
+ const card=document.querySelector('.tilt');
  if(!reduced&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;card.style.transform=`perspective(900px) rotateX(${-y*10}deg) rotateY(${x*10}deg)`});
   document.documentElement.addEventListener('pointerleave',()=>card.style.transform='');
