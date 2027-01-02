@@ -33,13 +33,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 main{position:relative;z-index:2;width:min(100% - 32px,440px);padding:72px 0 34px;display:flex;justify-content:center}
 .card{width:100%;position:relative;overflow:hidden;border:1px solid #242424;border-radius:24px;background:linear-gradient(145deg,#0b0b0b,#070707);padding:32px 28px 24px;text-align:center;box-shadow:0 24px 90px #0008;animation:enter .8s cubic-bezier(.2,.8,.2,1) backwards}
 .tilt{width:100%;transition:transform .25s ease-out}
-.flipper{position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.2,.2,1)}
-.flipper.flipped{transform:rotateY(180deg)}
-.flipper>.card{transition:visibility 0s .35s}
+.flipper{position:relative}
 .flipper>.back,.flipper.flipped>#front{visibility:hidden}
 .flipper.flipped>.back{visibility:visible}
-.flipper>.card{-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.flipper>.back{position:absolute;inset:0;animation:none;transform:rotateY(180deg);display:grid;place-items:center;font-size:15px;font-weight:600}
+.flipper>.back{position:absolute;inset:0;animation:none;display:grid;place-items:center;font-size:15px;font-weight:600}
 .card:before{content:"";position:absolute;top:0;left:22%;right:22%;height:1px;background:linear-gradient(90deg,transparent,#555,transparent);opacity:.65}
 .micro{font-size:10px;color:#6f6f6f;text-transform:uppercase;letter-spacing:.22em}
 .avatar-wrap{width:94px;height:94px;margin:0 auto 18px;position:relative}
@@ -245,12 +242,19 @@ body.light .quote{color:#444}body.light .avatar{filter:none}
  });
 
  // пролистывание вниз переворачивает карточку
- let lastFlip=0,lastScroll=0,startY=null,startedBottom=false;
+ let flipped=false,lastFlip=0,lastScroll=0,startY=null,startedBottom=false;
  const atBottom=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-2;
- function flip(on){
+ // поворот до ребра, смена стороны, поворот обратно: изнанка не видна ни в один момент
+ async function flip(on){
   const f=$('flipper');
-  if(!overlay.classList.contains('hidden')||f.classList.contains('flipped')===on||Date.now()-lastFlip<800)return;
-  lastFlip=Date.now();f.classList.toggle('flipped',on);$('front').inert=on;$('back').inert=!on;
+  if(!overlay.classList.contains('hidden')||flipped===on||Date.now()-lastFlip<800)return;
+  flipped=on;lastFlip=Date.now();
+  const swap=()=>{f.classList.toggle('flipped',on);$('front').inert=on;$('back').inert=!on};
+  if(reduced){swap();return}
+  const turn=deg=>`perspective(1200px) rotateY(${deg}deg)`,dir=on?1:-1;
+  const out=f.animate([{transform:turn(0)},{transform:turn(90*dir)}],{duration:350,easing:'ease-in',fill:'forwards'});
+  await out.finished;swap();
+  f.animate([{transform:turn(-90*dir)},{transform:turn(0)}],{duration:350,easing:'ease-out'});out.cancel();
  }
  addEventListener('scroll',()=>lastScroll=Date.now(),{passive:true});
  addEventListener('wheel',e=>{if(e.ctrlKey)return;if(e.deltaY<-10)flip(false);else if(e.deltaY>10&&atBottom()&&Date.now()-lastScroll>250)flip(true)},{passive:true});
